@@ -131,3 +131,21 @@ dialog[open]{animation:open .24s ease-out}
 
 @media(min-width:621px){#share{width:auto;padding:0 20px;font-size:13px}}
 @media(max-width:620px){#share span{display:none}}
+@media(pointer:coarse){
+ #help{bottom:auto;top:max(85px,calc(env(safe-area-inset-top) + 60px))}
+}
+@media(max-height:520px) and (max-width:690px) and (orientation:landscape){
+ .switch button{padding:0 8px;gap:6px}
+ .switch button svg{width:17px}
+ .switch{left:56%}
+ h1{font-size:26px}
+ .arrows button{width:38px;height:38px}
+ .arrows{gap:5px}
+}
+@media(max-height:520px) and (max-width:559px) and (orientation:landscape){
+ .title{max-width:26%}
+ h1{font-size:22px}
+ .switch button svg{display:none}
+ .switch{left:54%}
+ #joystick{bottom:94px}
+}
