@@ -9,9 +9,142 @@
 <meta name="description" content="Entre na Casa 09. Explore os ambientes em 360° e caminhe pela casa em 3D.">
 <meta property="og:title" content="Casa 09 · Visita virtual">
 <meta property="og:description" content="Uma casa térrea em madeira e pedra, do pátio ao jardim.">
-<meta property="og:image" content="https://casa09-visita.vercel.app/capa.jpg">
-<link rel="icon" href="marca.svg"><link rel="stylesheet" href="casa.css">
-<link rel="preload" href="newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:image" content="https://casa09-visita.vercel.app/capa.jpg?v=a818bf8dceb10e">
+<link rel="icon" href="marca.svg?v=47369c7aa340e6"><link rel="preload" as="image" href="capa.jpg?v=a818bf8dceb10e" fetchpriority="high"><style>@font-face{font-family:News;src:url(newsreader.woff2?v=62981321d9a3cc);font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(manrope.woff2?v=8c2def024c1bf3);font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+:root{color:#fffdf6;background:#23231f;font:500 14px Manrope,Arial,sans-serif;--pad:clamp(22px,3.8vw,74px);--serif:News,Georgia,serif;--base:max(36px,env(safe-area-inset-bottom))}
+body{margin:0;overscroll-behavior:none;overflow:hidden}
+body,main,#view,canvas,#shade,#markers{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+main{background:url(capa.jpg?v=a818bf8dceb10e) center/cover}
+#view{cursor:grab;touch-action:none;outline:0}
+#view:active{cursor:grabbing}
+#shade,header,footer,#markers{pointer-events:none}
+#shade{background:linear-gradient(180deg,#12130f77,transparent 23%,transparent 61%,#100e0a9c)}
+header,footer{position:absolute;display:flex;align-items:center;justify-content:space-between;left:var(--pad);right:var(--pad)}
+header{top:max(30px,env(safe-area-inset-top))}
+button{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:650;line-height:1;color:inherit;border:0;background:none;cursor:pointer;pointer-events:auto;border-radius:100px;padding:0;flex-shrink:0;touch-action:manipulation;transition:background .22s,color .22s,transform .2s;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.94)}
+button:focus-visible,input:focus-visible{outline:2px solid #bf8c52;outline-offset:3px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.brand,nav,.switch,.arrows{display:flex;align-items:center}
+.brand{font-size:15px;letter-spacing:.23em;font-weight:700;gap:14px;text-shadow:0 1px 5px #0004}
+.brand img{width:41px;height:38px;filter:drop-shadow(0 1px 2px #0003)}
+nav{gap:7px}
+nav button,.arrows button,.close{width:46px;height:46px}
+nav button,.arrows button{background:#211f1945;border:1px solid #fff6;backdrop-filter:blur(16px)}
+footer{bottom:var(--base);align-items:flex-end}
+.title{display:flex;flex-direction:column;gap:12px}
+#counter{font-size:11px;letter-spacing:.18em;font-weight:600;display:flex;align-items:center;gap:11px;font-variant-numeric:tabular-nums}
+#counter:before{content:'';background:#fffc;width:28px;height:1px}
+h1,h2{font-family:var(--serif);font-weight:380;letter-spacing:-.043em;margin:0}
+h1{font-size:clamp(45px,4.8vw,82px);line-height:.96;margin-bottom:-.15em;text-shadow:0 1px 20px #0004}
+h2{font-size:42px}
+.arrows{gap:10px}
+.arrows button{width:51px;height:51px}
+.arrows svg{width:23px}
+.switch{border-radius:100px;position:absolute;left:50%;transform:translateX(-50%);padding:5px;border:1px solid #fff4;background:#211f1b94;backdrop-filter:blur(22px);box-shadow:0 5px 25px #0001}
+.switch button{padding:0 20px;height:43px;font-size:13px}
+.switch button[aria-pressed=true]{color:#25241f;background:#fffdf6}
+#help,#load{position:absolute;left:50%;transform:translateX(-50%);border-radius:30px;text-align:center;pointer-events:none;transition:opacity .42s;max-width:90vw;width:max-content;font-size:12px;padding:10px 19px;color:white;background:#211e18b3;backdrop-filter:blur(18px)}
+#help{bottom:calc(var(--base) + 77px);opacity:0}
+#help.on{opacity:1}
+#load{top:48%}
+.dot{position:absolute;left:0;top:0;width:50px;height:50px;isolation:isolate;will-change:transform}
+.dot::before{content:'';background:#19170f4f;box-shadow:0 2px 6px #0003,0 0 0 1px #fff;position:absolute;inset:8px;border-radius:50%;backdrop-filter:blur(5px);z-index:-1;transition:transform .26s,background .26s}
+.dot svg{width:20px;stroke-width:2}
+.dot span{font-size:12px;line-height:1.4;background:#24241ef2;box-shadow:0 3px 12px #0001;position:absolute;bottom:100%;border-radius:9px;padding:7px 12px;color:white;opacity:0;white-space:nowrap;pointer-events:none;transition:opacity .22s}
+.dot:focus-visible span{opacity:1}
+dialog{background:#faf8f1;color:#2d2c24;border:0;border-radius:23px;max-width:calc(100vw - 28px);max-height:92dvh;padding:32px;overscroll-behavior:contain}
+dialog::backdrop{background:#15161085;backdrop-filter:blur(10px)}
+dialog[open]{animation:open .24s ease-out}
+@keyframes open{from{opacity:0;transform:translateY(12px)}}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.close{background:#e8e4da;width:39px;height:39px}
+.mapbody{display:flex;gap:32px;align-items:center}
+#drawing{width:min(36vw,37vh,432px);position:relative;flex-shrink:0}
+#drawing img{width:100%;display:block}
+#drawing button{width:clamp(18px,2.9vh,32px);height:clamp(18px,2.9vh,32px);font-size:11px;border:1.5px solid white;position:absolute;transform:translate(-50%,-50%);background:#494b3f;color:white;box-shadow:0 1px 3px #0003}
+#drawing button.current{background:#a44d29;box-shadow:0 0 0 5px #b85b343d}
+#rooms{width:221px;max-height:59dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#rooms button{font-size:14px;width:100%;gap:16px;justify-content:flex-start;padding:11px 15px;border-radius:9px;font-weight:520}
+#rooms button.current{color:#894320;background:#ece5d7;font-weight:750}
+#rooms small{font-size:10px;color:#877c6d;letter-spacing:.09em}
+.note{font-size:11px;line-height:1.65;color:#756f62;margin:20px 0 0}
+#link{width:410px}input{font:inherit;background:#eeeae2;border:0;border-radius:7px;width:100%;padding:14px;color:inherit}
+#copy{width:100%;background:#313228;color:white;height:44px;margin-top:12px}
+#joystick{position:absolute;width:110px;height:110px;left:var(--pad);bottom:calc(var(--base) + 126px);border:1px solid #fff9;border-radius:100%;background:#211f1940;backdrop-filter:blur(6px);touch-action:none}
+#joystick span{display:block;width:40px;height:40px;border-radius:50%;margin:34px;background:#fffdf6c9}
+@media(hover:hover){
+ nav button:hover,.arrows button:hover,.switch button[aria-pressed=false]:hover{background:#ffffff49}
+ .dot:hover::before{background:#22221cd9;transform:scale(1.16)}
+ .dot:hover span{opacity:1}
+ #rooms button:hover,.close:hover{background:#eae5da}
+ #drawing button:hover{background:#ab512d}
+}
+@media(max-width:1100px){
+ .switch button{padding:0 14px}
+ h1{font-size:41px}
+}
+@media(max-width:920px){
+ :root{--base:max(24px,env(safe-area-inset-bottom))}
+ footer{bottom:calc(var(--base) + 80px)}
+ .switch{bottom:-80px}
+ .arrows button{width:42px;height:42px}
+ #help{bottom:calc(var(--base) + 165px)}
+ #joystick{bottom:calc(var(--base) + 166px)}
+ .mapbody{gap:17px}
+}
+@media(max-width:620px){
+ :root{--pad:18px}
+ header{top:max(18px,env(safe-area-inset-top))}
+ .brand{gap:8px;font-size:12px;letter-spacing:.16em}
+ .brand img{width:32px}
+ nav{gap:5px}
+ nav button{width:38px;height:38px}
+ nav button svg{width:17px}
+ .switch{width:max-content;max-width:96vw}
+ .switch button{height:42px;padding:0 clamp(10px,4vw,20px);gap:8px}
+ h1{font-size:clamp(32px,9vw,45px)}.title{gap:10px}
+ .arrows{gap:6px}
+ #counter{font-size:10px}
+ #map{padding:21px 14px}
+ h2{font-size:34px}
+ #drawing{width:50%}
+ .mapbody{gap:7px}
+ #rooms{width:50%;max-height:min(51vh,95vw)}
+ #rooms button{font-size:12px;padding:11px 5px;gap:6px;line-height:1.4;text-align:left}
+ #drawing button{width:18px;height:18px;font-size:9px}
+ .note{font-size:10px}
+ #help{font-size:11px;padding:9px 14px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ :root{--base:15px;--pad:18px}
+ header{top:12px}
+ footer{bottom:15px}
+ h1{font-size:30px}
+ .switch{bottom:0}
+ .switch button{height:36px;font-size:12px;padding:0 11px}
+ #help{bottom:75px}
+ #joystick{bottom:82px}
+ #map{padding:14px}
+ #rooms{max-height:54vh}
+ .heading{margin-bottom:8px}.note{margin-top:7px}
+}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#switchPlan{margin-left:auto;margin-right:13px;border:1px solid #ccc5b8;height:38px;min-width:88px;font-size:12px}
+#switchPlan:hover{background:#e8e4da}
+#drawing.cut{width:min(36vw,41vh,432px);filter:drop-shadow(0 4px 7px #30261521)}
+#drawing.cut button{background:#38362fee}
+#drawing.cut .current{background:#a44d29}
+@media(max-width:620px){#drawing.cut{width:50%}#switchPlan{height:32px;min-width:69px;margin-right:7px;font-size:11px}}
+@media(max-width:364px){.heading h2{font-size:27px}}
+
+@media(min-width:621px){#share{width:auto;padding:0 20px;font-size:13px}}
+@media(max-width:620px){#share span{display:none}}
+</style>
+<link rel="preload" href="newsreader.woff2?v=62981321d9a3cc" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
 <main id="stage">
@@ -19,9 +152,9 @@
  <div id="markers"></div>
  <div id="shade"></div>
  <header>
-  <div class="brand"><img src="marca.svg" width="43" height="40" alt="">CASA 09 <small style="font-size:9px;letter-spacing:.1em">PRÉVIA</small></div>
+  <div class="brand"><img src="marca.svg?v=47369c7aa340e6" width="43" height="40" alt="">CASA 09 <small style="font-size:9px;letter-spacing:.1em">PRÉVIA</small></div>
   <nav aria-label="Apresentação">
-   <button id="share" data-icon="share" aria-label="Compartilhar" title="Compartilhar"></button>
+   <button id="share" data-icon="share" aria-label="Compartilhar" title="Compartilhar"><span>Compartilhar</span></button>
    <button id="expand" data-icon="expand" aria-label="Tela cheia" title="Tela cheia"></button>
   </nav>
  </header>
@@ -39,9 +172,9 @@
  <div id="load" role="status" hidden>Carregando…</div>
 </main>
 <dialog id="map"><div class="heading"><h2>Ambientes</h2><button id="switchPlan" aria-pressed="false">Vista 3D</button><button class="close" data-icon="close" aria-label="Fechar planta"></button></div>
-<div class="mapbody"><div id="drawing"><img src="planta.svg" alt="Planta da casa com entrada pelo pátio"></div><div id="rooms"></div></div>
+<div class="mapbody"><div id="drawing"><img src="planta.svg?v=2681280afb9f14" alt="Planta da casa com entrada pelo pátio"></div><div id="rooms"></div></div>
 <p class="note">Estudo preliminar R09 · Materiais, mobiliário e paisagismo ilustrativos.</p></dialog>
 <dialog id="link"><div class="heading"><h2>Compartilhar</h2><button class="close" data-icon="close" aria-label="Fechar"></button></div><p>O link abre a visita neste ambiente.</p><input readonly aria-label="Link para visita"><button id="copy">Copiar link</button></dialog>
 <noscript>Ative o JavaScript para explorar a casa.</noscript>
-<script type="module" src="casa.js"></script>
+<script>window.rev={"capa.jpg":"capa.jpg?v=a818bf8dceb10e","planta.svg":"planta.svg?v=2681280afb9f14","maquete.webp":"maquete.webp?v=b7522263a7a630","casa.js":"casa.js?v=462b008bf667b9","marca.svg":"marca.svg?v=47369c7aa340e6","manrope.woff2":"manrope.woff2?v=8c2def024c1bf3","newsreader.woff2":"newsreader.woff2?v=62981321d9a3cc","modelo/t1.webp":"modelo/t1.webp?v=dac9226ff25696","modelo/t14.webp":"modelo/t14.webp?v=b4bcda5d4b9141","modelo/t5.webp":"modelo/t5.webp?v=f6ed0d23335af4","modelo/t0.webp":"modelo/t0.webp?v=a39d9680b9a671","modelo/t6.webp":"modelo/t6.webp?v=a0c526cda1329a","modelo/forma.bin":"modelo/forma.bin?v=093b3f0b5dc36a","modelo/t4.webp":"modelo/t4.webp?v=99b27500ed4585","modelo/arvore.webp":"modelo/arvore.webp?v=3d119436789a0e","modelo/t9.webp":"modelo/t9.webp?v=43cbe6dfafaaa9","modelo/t11.webp":"modelo/t11.webp?v=60b86cb4390c8d","modelo/t7.webp":"modelo/t7.webp?v=a9bbc0a9c3b1d4","modelo/t13.webp":"modelo/t13.webp?v=7f99933ac80323","modelo/t10.webp":"modelo/t10.webp?v=d3e275904d759b","modelo/m.json":"modelo/m.json?v=db9fa82a9b3e7e","modelo/t3.webp":"modelo/t3.webp?v=4f3cbd373f9b52","modelo/t8.webp":"modelo/t8.webp?v=3ceec3e3802e0b","modelo/luz.webp":"modelo/luz.webp?v=c5f5ed95046ce4","modelo/t15.webp":"modelo/t15.webp?v=05294af6292306","modelo/t2.webp":"modelo/t2.webp?v=649cdab7dc53d8","modelo/t12.webp":"modelo/t12.webp?v=1ee07cddc15183","modelo/partes.json":"modelo/partes.json?v=080c8131c284d7","vistas/2.jpg":"vistas/2.jpg?v=d29e9e57946283","vistas/10.webp":"vistas/10.webp?v=c62113272b4905","vistas/1.webp":"vistas/1.webp?v=a6936a54638a80","vistas/9.webp":"vistas/9.webp?v=81ed4ea61a07d8","vistas/11.webp":"vistas/11.webp?v=1e9119e4ba05b7","vistas/6.jpg":"vistas/6.jpg?v=847279e1a2c10d","vistas/0.jpg":"vistas/0.jpg?v=b5ffe425d8d361","vistas/3.webp":"vistas/3.webp?v=b043e459172c5f","vistas/14.webp":"vistas/14.webp?v=29260719bef5d7","vistas/13.jpg":"vistas/13.jpg?v=722ae845550241","vistas/9.jpg":"vistas/9.jpg?v=5ae266af59a0ca","vistas/5.jpg":"vistas/5.jpg?v=19e5cc192a5a7f","vistas/7.jpg":"vistas/7.jpg?v=b641fd465048df","vistas/12.jpg":"vistas/12.jpg?v=cc05c34b82aad0","vistas/7.webp":"vistas/7.webp?v=c687b58cc5b948","vistas/4.jpg":"vistas/4.jpg?v=a20bce78d18a6e","vistas/11.jpg":"vistas/11.jpg?v=89b2916561ca73","vistas/3.jpg":"vistas/3.jpg?v=e33cf5ebf29a68","vistas/5.webp":"vistas/5.webp?v=c81eef1bd4b565","vistas/13.webp":"vistas/13.webp?v=5e6d94cf2ffd3e","vistas/2.webp":"vistas/2.webp?v=e74cb1be598cb0","vistas/10.jpg":"vistas/10.jpg?v=684fbf6870a1b3","vistas/14.jpg":"vistas/14.jpg?v=db753c38270f9e","vistas/8.webp":"vistas/8.webp?v=a5b0cbd3932561","vistas/1.jpg":"vistas/1.jpg?v=57278ca033cb16","vistas/8.jpg":"vistas/8.jpg?v=2b161a335e318b","vistas/0.webp":"vistas/0.webp?v=3288b34e84da5e","vistas/4.webp":"vistas/4.webp?v=71b0ee63c5fd13","vistas/6.webp":"vistas/6.webp?v=8abd50dfb3e55a","vistas/12.webp":"vistas/12.webp?v=bf4577ab260358"}</script><script type="module" src="casa.js?v=462b008bf667b9"></script>
 </body></html>

@@ -128,3 +128,6 @@ dialog[open]{animation:open .24s ease-out}
 #drawing.cut .current{background:#a44d29}
 @media(max-width:620px){#drawing.cut{width:50%}#switchPlan{height:32px;min-width:69px;margin-right:7px;font-size:11px}}
 @media(max-width:364px){.heading h2{font-size:27px}}
+
+@media(min-width:621px){#share{width:auto;padding:0 20px;font-size:13px}}
+@media(max-width:620px){#share span{display:none}}
