@@ -44,9 +44,8 @@ h2{font-size:42px}
 .dot span{font-size:12px;line-height:1.4;background:#24241ef2;box-shadow:0 3px 12px #0001;position:absolute;bottom:100%;border-radius:9px;padding:7px 12px;color:white;opacity:0;white-space:nowrap;pointer-events:none;transition:opacity .22s}
 .dot:focus-visible span{opacity:1}
 dialog{background:#faf8f1;color:#2d2c24;border:0;border-radius:23px;max-width:calc(100vw - 28px);max-height:92dvh;padding:32px;overscroll-behavior:contain}
-dialog::backdrop{background:#15161085;backdrop-filter:blur(10px)}
-dialog[open]{animation:open .24s ease-out}
-@keyframes open{from{opacity:0;transform:translateY(12px)}}
+dialog::backdrop{background:#12140eb0}
+dialog[open]{box-shadow:0 12px 50px #18161326}
 .heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
 .close{background:#e8e4da;width:39px;height:39px}
 .mapbody{display:flex;gap:32px;align-items:center}
