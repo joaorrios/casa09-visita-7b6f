@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#292920">
 <meta name="robots" content="noindex,nofollow">
 <title>Casa 09 · Prévia da visita</title>
-<meta name="description" content="Entre na Casa 09. Explore os ambientes em 360°, caminhe pela casa em 3D ou assista ao filme.">
+<meta name="description" content="Entre na Casa 09. Explore os ambientes em 360° e caminhe pela casa em 3D.">
 <meta property="og:title" content="Casa 09 · Visita virtual">
 <meta property="og:description" content="Uma casa térrea em madeira e pedra, do pátio ao jardim.">
-<meta property="og:image" content="https://joaorrios.github.io/casa09-visita-7b6f/capa.jpg">
+<meta property="og:image" content="https://casa09-visita.vercel.app/capa.jpg">
 <link rel="icon" href="marca.svg"><link rel="stylesheet" href="casa.css">
 <link rel="preload" href="newsreader.woff2" as="font" type="font/woff2" crossorigin>
 </head>
@@ -21,7 +21,6 @@
  <header>
   <div class="brand"><img src="marca.svg" width="43" height="40" alt="">CASA 09 <small style="font-size:9px;letter-spacing:.1em">PRÉVIA</small></div>
   <nav aria-label="Apresentação">
-   <button id="movie" class="pill" data-icon="play" aria-label="Assistir ao trecho de prévia">Trecho</button>
    <button id="share" data-icon="share" aria-label="Compartilhar" title="Compartilhar"></button>
    <button id="expand" data-icon="expand" aria-label="Tela cheia" title="Tela cheia"></button>
   </nav>
@@ -42,8 +41,7 @@
 <dialog id="map"><div class="heading"><h2>Ambientes</h2><button id="switchPlan" aria-pressed="false">Vista 3D</button><button class="close" data-icon="close" aria-label="Fechar planta"></button></div>
 <div class="mapbody"><div id="drawing"><img src="planta.svg" alt="Planta da casa com entrada pelo pátio"></div><div id="rooms"></div></div>
 <p class="note">Estudo preliminar R09 · Materiais, mobiliário e paisagismo ilustrativos.</p></dialog>
-<dialog id="cinema"><video playsinline controls preload="none" poster="capa.jpg" src="trecho.mp4"></video><button class="close" data-icon="close" aria-label="Fechar filme"></button></dialog>
 <dialog id="link"><div class="heading"><h2>Compartilhar</h2><button class="close" data-icon="close" aria-label="Fechar"></button></div><p>O link abre a visita neste ambiente.</p><input readonly aria-label="Link para visita"><button id="copy">Copiar link</button></dialog>
-<noscript>Ative o JavaScript para explorar a casa ou <a href="casa09.mp4">assista ao filme</a>.</noscript>
+<noscript>Ative o JavaScript para explorar a casa.</noscript>
 <script type="module" src="casa.js"></script>
 </body></html>
