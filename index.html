@@ -138,7 +138,7 @@ dialog[open]{animation:open .24s ease-out}
 #drawing.cut{width:min(36vw,41vh,432px);filter:drop-shadow(0 4px 7px #30261521)}
 #drawing.cut button{background:#38362fee}
 #drawing.cut .current{background:#a44d29}
-@media(max-width:620px){#drawing.cut{width:50%}#switchPlan{height:32px;min-width:69px;margin-right:7px;font-size:11px}}
+@media(max-width:620px){#drawing.cut{width:50%}#switchPlan{height:32px;min-width:77px;margin-right:7px;font-size:11px}}
 @media(max-width:364px){.heading h2{font-size:27px}}
 
 @media(min-width:621px){#share{width:auto;padding:0 20px;font-size:13px}}
@@ -160,6 +160,50 @@ dialog[open]{animation:open .24s ease-out}
  .switch button svg{display:none}
  .switch{left:54%}
  #joystick{bottom:94px}
+}
+#model{width:100%;margin-top:16px;background:#35372e;color:#fffdf6;height:45px;font-size:13px;border-radius:12px}
+#model:hover{background:#535747}
+#model svg{width:18px}
+#hoverroom{position:absolute;transform:translate(-50%,-100%);background:#292822ee;color:white;border-radius:9px;padding:8px 13px;font-size:13px;pointer-events:none}
+.model #shade{background:linear-gradient(180deg,#efe8df99,transparent 16%,transparent 80%,#ebe5da99)}
+.model .brand,.model .title{color:#2c2d25;text-shadow:none}
+.model .brand img{filter:brightness(.18)}
+.model h1{text-shadow:none}
+.model #counter:before{background:#2c2d25}
+.model .switch,.model nav button,.model .arrows button{background:#333128dc;box-shadow:0 4px 12px #2824191a}
+.model #help{max-width:min(90vw,540px)}
+@media(hover:hover){
+ .model nav button:hover,.model .arrows button:hover{background:#1d1b14}
+}
+@media(max-height:700px){#model{height:39px;margin-top:8px}.note{margin-top:9px}}
+@media(max-height:520px) and (orientation:landscape){
+ #model{margin-top:4px;height:33px;font-size:12px}
+ #rooms{max-height:46vh}
+ #drawing,#drawing.cut{width:31vh}
+ #scales{gap:4px}
+ #scales button{width:33px;height:33px}
+ .model .switch{left:50%}
+}
+@media(max-width:620px){#scales{gap:5px}#scales button{width:37px;height:37px}}
+
+@media(max-width:347px){#switchPlan{font-size:10px;min-width:65px;margin-right:5px}}
+@media(max-width:335px){.brand{letter-spacing:.11em;gap:6px}.brand img{width:26px}}
+#saveQR{display:flex;flex-direction:column;align-items:center;gap:7px;color:#625744;margin:0 auto 18px;font-size:12px;width:max-content;text-decoration:none}
+#saveQR img{display:block;width:180px;height:180px;border-radius:12px}
+#saveQR span{border-bottom:1px solid #62574466}
+#link p{margin:0 0 12px;font-size:13px;text-align:center}
+#link input{font-size:13px}
+@media(max-width:433px){
+ #link{padding:22px}
+ #link h2{font-size:31px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #link{width:min(510px,94vw);padding:16px 21px}
+ #link h2{font-size:30px}
+ .linkbody{display:grid;grid-template-columns:148px 1fr;gap:18px;align-items:center}
+ #saveQR{margin:0 auto}
+ #saveQR img{width:128px;height:128px}
+ .linkbody>div{min-width:0}
 }
 </style>
 <link rel="preload" href="newsreader.woff2?v=62981321d9a3cc" as="font" type="font/woff2" crossorigin>
@@ -183,16 +227,23 @@ dialog[open]{animation:open .24s ease-out}
    <button id="walk" data-icon="walk" aria-pressed="false">Caminhar</button>
    <button id="plan" data-icon="plan" aria-haspopup="dialog">Planta</button>
   </div>
-  <div class="arrows"><button id="prev" data-icon="prev" aria-label="Ambiente anterior"></button><button id="next" data-icon="next" aria-label="Próximo ambiente"></button></div>
+  <div class="arrows" id="scales" hidden>
+   <button id="reset" data-icon="reset" aria-label="Reenquadrar maquete" title="Reenquadrar"></button>
+   <button id="minus" data-icon="minus" aria-label="Afastar" title="Afastar"></button>
+   <button id="plus" data-icon="plus" aria-label="Aproximar" title="Aproximar"></button>
+  </div>
+  <div class="arrows" id="steps"><button id="prev" data-icon="prev" aria-label="Ambiente anterior"></button><button id="next" data-icon="next" aria-label="Próximo ambiente"></button></div>
  </footer>
+ <div id="hoverroom" hidden></div>
  <div id="help" role="status"></div>
  <div id="joystick" hidden><span></span></div>
  <div id="load" role="status" hidden>Carregando…</div>
 </main>
-<dialog id="map"><div class="heading"><h2>Ambientes</h2><button id="switchPlan" aria-pressed="false">Vista 3D</button><button class="close" data-icon="close" aria-label="Fechar planta"></button></div>
+<dialog id="map"><div class="heading"><h2>Ambientes</h2><button id="switchPlan" aria-pressed="false">Planta 3D</button><button class="close" data-icon="close" aria-label="Fechar planta"></button></div>
 <div class="mapbody"><div id="drawing"><img src="planta.svg?v=2681280afb9f14" alt="Planta da casa com entrada pelo pátio"></div><div id="rooms"></div></div>
+<button id="model" data-icon="cube">Explorar maquete em 3D</button>
 <p class="note">Estudo preliminar R09 · Materiais, mobiliário e paisagismo ilustrativos.</p></dialog>
-<dialog id="link"><div class="heading"><h2>Compartilhar</h2><button class="close" data-icon="close" aria-label="Fechar"></button></div><p>O link abre a visita neste ambiente.</p><input readonly aria-label="Link para visita"><button id="copy">Copiar link</button></dialog>
+<dialog id="link"><div class="heading"><h2>Compartilhar</h2><button class="close" data-icon="close" aria-label="Fechar"></button></div><div class="linkbody"><a id="saveQR" download="Casa09-QR.png" aria-label="Salvar QR Code da visita"><img id="qrCode" alt="QR Code para abrir a visita no celular"><span>Salvar QR Code</span></a><div><p>O link abre a visita neste ambiente.</p><input readonly aria-label="Link para visita"><button id="copy">Copiar link</button></div></div></dialog>
 <noscript>Ative o JavaScript para explorar a casa.</noscript>
-<script>window.rev={"capa.jpg":"capa.jpg?v=a818bf8dceb10e","planta.svg":"planta.svg?v=2681280afb9f14","maquete.webp":"maquete.webp?v=b7522263a7a630","casa.js":"casa.js?v=f05e6dfb5d7919","marca.svg":"marca.svg?v=47369c7aa340e6","manrope.woff2":"manrope.woff2?v=8c2def024c1bf3","newsreader.woff2":"newsreader.woff2?v=62981321d9a3cc","modelo/t1.webp":"modelo/t1.webp?v=dac9226ff25696","modelo/t14.webp":"modelo/t14.webp?v=b4bcda5d4b9141","modelo/t5.webp":"modelo/t5.webp?v=f6ed0d23335af4","modelo/t0.webp":"modelo/t0.webp?v=a39d9680b9a671","modelo/t6.webp":"modelo/t6.webp?v=a0c526cda1329a","modelo/forma.bin":"modelo/forma.bin?v=0085b476674a4b","modelo/t4.webp":"modelo/t4.webp?v=99b27500ed4585","modelo/arvore.webp":"modelo/arvore.webp?v=3d119436789a0e","modelo/t9.webp":"modelo/t9.webp?v=43cbe6dfafaaa9","modelo/t11.webp":"modelo/t11.webp?v=60b86cb4390c8d","modelo/t7.webp":"modelo/t7.webp?v=a9bbc0a9c3b1d4","modelo/t13.webp":"modelo/t13.webp?v=7f99933ac80323","modelo/t10.webp":"modelo/t10.webp?v=d3e275904d759b","modelo/m.json":"modelo/m.json?v=db9fa82a9b3e7e","modelo/t3.webp":"modelo/t3.webp?v=4f3cbd373f9b52","modelo/t8.webp":"modelo/t8.webp?v=3ceec3e3802e0b","modelo/luz.webp":"modelo/luz.webp?v=77eab34f32881e","modelo/t15.webp":"modelo/t15.webp?v=05294af6292306","modelo/t2.webp":"modelo/t2.webp?v=649cdab7dc53d8","modelo/t12.webp":"modelo/t12.webp?v=1ee07cddc15183","modelo/partes.json":"modelo/partes.json?v=638b41f2146f94","vistas/2.jpg":"vistas/2.jpg?v=d29e9e57946283","vistas/10.webp":"vistas/10.webp?v=ead02794db2ce2","vistas/1.webp":"vistas/1.webp?v=9e9a15aba9cc79","vistas/9.webp":"vistas/9.webp?v=81ed4ea61a07d8","vistas/11.webp":"vistas/11.webp?v=1e9119e4ba05b7","vistas/6.jpg":"vistas/6.jpg?v=847279e1a2c10d","vistas/0.jpg":"vistas/0.jpg?v=b5ffe425d8d361","vistas/3.webp":"vistas/3.webp?v=b043e459172c5f","vistas/14.webp":"vistas/14.webp?v=7a2162c9865bfe","vistas/13.jpg":"vistas/13.jpg?v=b06c6186913f2b","vistas/9.jpg":"vistas/9.jpg?v=5ae266af59a0ca","vistas/5.jpg":"vistas/5.jpg?v=19e5cc192a5a7f","vistas/7.jpg":"vistas/7.jpg?v=b641fd465048df","vistas/12.jpg":"vistas/12.jpg?v=cc05c34b82aad0","vistas/7.webp":"vistas/7.webp?v=c687b58cc5b948","vistas/4.jpg":"vistas/4.jpg?v=a20bce78d18a6e","vistas/11.jpg":"vistas/11.jpg?v=89b2916561ca73","vistas/3.jpg":"vistas/3.jpg?v=e33cf5ebf29a68","vistas/5.webp":"vistas/5.webp?v=c81eef1bd4b565","vistas/13.webp":"vistas/13.webp?v=29312f888d478f","vistas/2.webp":"vistas/2.webp?v=e74cb1be598cb0","vistas/10.jpg":"vistas/10.jpg?v=88d8d3f768f757","vistas/14.jpg":"vistas/14.jpg?v=0b4314a15e9ad8","vistas/8.webp":"vistas/8.webp?v=a5b0cbd3932561","vistas/1.jpg":"vistas/1.jpg?v=16556ca16c1a78","vistas/8.jpg":"vistas/8.jpg?v=2b161a335e318b","vistas/0.webp":"vistas/0.webp?v=3288b34e84da5e","vistas/4.webp":"vistas/4.webp?v=71b0ee63c5fd13","vistas/6.webp":"vistas/6.webp?v=8abd50dfb3e55a","vistas/12.webp":"vistas/12.webp?v=bf4577ab260358"}</script><script type="module" src="casa.js?v=f05e6dfb5d7919"></script>
+<script>window.rev={"capa.jpg":"capa.jpg?v=a818bf8dceb10e","planta.svg":"planta.svg?v=2681280afb9f14","maquete.webp":"maquete.webp?v=b7522263a7a630","casa.js":"casa.js?v=de9b858d0ba04b","marca.svg":"marca.svg?v=47369c7aa340e6","manrope.woff2":"manrope.woff2?v=8c2def024c1bf3","newsreader.woff2":"newsreader.woff2?v=62981321d9a3cc","modelo/t1.webp":"modelo/t1.webp?v=dac9226ff25696","modelo/t14.webp":"modelo/t14.webp?v=b4bcda5d4b9141","modelo/t5.webp":"modelo/t5.webp?v=f6ed0d23335af4","modelo/t0.webp":"modelo/t0.webp?v=a39d9680b9a671","modelo/t6.webp":"modelo/t6.webp?v=a0c526cda1329a","modelo/forma.bin":"modelo/forma.bin?v=0085b476674a4b","modelo/t4.webp":"modelo/t4.webp?v=99b27500ed4585","modelo/arvore.webp":"modelo/arvore.webp?v=3d119436789a0e","modelo/t9.webp":"modelo/t9.webp?v=43cbe6dfafaaa9","modelo/t11.webp":"modelo/t11.webp?v=60b86cb4390c8d","modelo/t7.webp":"modelo/t7.webp?v=a9bbc0a9c3b1d4","modelo/t13.webp":"modelo/t13.webp?v=7f99933ac80323","modelo/t10.webp":"modelo/t10.webp?v=d3e275904d759b","modelo/m.json":"modelo/m.json?v=db9fa82a9b3e7e","modelo/t3.webp":"modelo/t3.webp?v=4f3cbd373f9b52","modelo/t8.webp":"modelo/t8.webp?v=3ceec3e3802e0b","modelo/luz.webp":"modelo/luz.webp?v=77eab34f32881e","modelo/t15.webp":"modelo/t15.webp?v=05294af6292306","modelo/t2.webp":"modelo/t2.webp?v=649cdab7dc53d8","modelo/t12.webp":"modelo/t12.webp?v=1ee07cddc15183","modelo/partes.json":"modelo/partes.json?v=638b41f2146f94","vistas/2.jpg":"vistas/2.jpg?v=d29e9e57946283","vistas/10.webp":"vistas/10.webp?v=ead02794db2ce2","vistas/1.webp":"vistas/1.webp?v=9e9a15aba9cc79","vistas/9.webp":"vistas/9.webp?v=81ed4ea61a07d8","vistas/11.webp":"vistas/11.webp?v=1e9119e4ba05b7","vistas/6.jpg":"vistas/6.jpg?v=847279e1a2c10d","vistas/0.jpg":"vistas/0.jpg?v=b5ffe425d8d361","vistas/3.webp":"vistas/3.webp?v=b043e459172c5f","vistas/14.webp":"vistas/14.webp?v=7a2162c9865bfe","vistas/13.jpg":"vistas/13.jpg?v=b06c6186913f2b","vistas/9.jpg":"vistas/9.jpg?v=5ae266af59a0ca","vistas/5.jpg":"vistas/5.jpg?v=19e5cc192a5a7f","vistas/7.jpg":"vistas/7.jpg?v=b641fd465048df","vistas/12.jpg":"vistas/12.jpg?v=cc05c34b82aad0","vistas/7.webp":"vistas/7.webp?v=c687b58cc5b948","vistas/4.jpg":"vistas/4.jpg?v=a20bce78d18a6e","vistas/11.jpg":"vistas/11.jpg?v=89b2916561ca73","vistas/3.jpg":"vistas/3.jpg?v=e33cf5ebf29a68","vistas/5.webp":"vistas/5.webp?v=c81eef1bd4b565","vistas/13.webp":"vistas/13.webp?v=29312f888d478f","vistas/2.webp":"vistas/2.webp?v=e74cb1be598cb0","vistas/10.jpg":"vistas/10.jpg?v=88d8d3f768f757","vistas/14.jpg":"vistas/14.jpg?v=0b4314a15e9ad8","vistas/8.webp":"vistas/8.webp?v=a5b0cbd3932561","vistas/1.jpg":"vistas/1.jpg?v=16556ca16c1a78","vistas/8.jpg":"vistas/8.jpg?v=2b161a335e318b","vistas/0.webp":"vistas/0.webp?v=3288b34e84da5e","vistas/4.webp":"vistas/4.webp?v=71b0ee63c5fd13","vistas/6.webp":"vistas/6.webp?v=8abd50dfb3e55a","vistas/12.webp":"vistas/12.webp?v=bf4577ab260358"}</script><script type="module" src="casa.js?v=de9b858d0ba04b"></script>
 </body></html>
